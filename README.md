@@ -60,7 +60,7 @@ graph TD
 一键拉起 PostgreSQL (带向量插件), Redis 和 MinIO。
 
 ```bash
-docker-compose up -d
+docker compose up -d
 ```
 
 ### 2. 环境配置与依赖安装
