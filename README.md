@@ -2,7 +2,7 @@
 
 这是一个基于 **FastAPI + LangGraph** 的智能笔记后端系统，旨在通过 RAG（检索增强生成）和 AI Agent 工作流，将笔记转化为深度的洞察、播客和视频内容。
 
-## 🌟 项目亮点与架构哲学
+##  项目亮点与架构哲学
 
 本架构专为**生产级 AI 应用**设计，遵循 "Async-First"（异步优先）和 "Keep It Simple"（极简主义）原则。
 
@@ -10,7 +10,7 @@
 
 ```mermaid
 graph TD
-    Client[客户端 (Web/App)] --> Gateway[FastAPI 网关]
+    Client[客户端] --> Gateway[FastAPI 网关]
     
     subgraph "核心业务层"
         Gateway --> NoteSvc[笔记服务]
@@ -46,7 +46,7 @@ graph TD
 | **数据库** | **PostgreSQL + pgvector** | "All-in-One" 方案，同时处理业务数据和向量检索，无需维护独立的 Vector DB。 |
 | **对象存储** | **MinIO** | S3 兼容协议，实现文件存储与应用解耦，方便未来迁移至云存储。 |
 
-## 🚀 快速开始
+##  快速开始
 
 本项目使用现代化工具链，只需几步即可启动。
 
@@ -94,7 +94,7 @@ uv run uvicorn main:app --reload
 uv run celery -A app.core.celery.celery_app worker --loglevel=info
 ```
 
-## 📂 项目结构说明
+##  项目结构说明
 
 ```text
 note-backend/
@@ -110,7 +110,7 @@ note-backend/
 └── uv.lock                 # 依赖版本锁定
 ```
 
-## 🛠 开发指南
+##  开发指南
 
 ### 添加新依赖
 
@@ -126,7 +126,7 @@ uv add pandas
 2.  在 `app/workers/tasks.py` 中注册一个新的 Celery Task 来调用这个 Graph。
 3.  在 `app/api/` 中添加一个 Endpoint 来触发这个 Task。
 
-## ⚠️ 注意事项
+##  注意事项
 
 *   **MinIO 访问**: 本地 MinIO 控制台地址为 `http://localhost:9001` (账号/密码: `minioadmin`/`minioadmin`)。
 *   **首次运行**: `pgvector` 扩展会在数据库容器首次启动时自动加载。
